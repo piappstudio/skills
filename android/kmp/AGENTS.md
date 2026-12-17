@@ -12,12 +12,27 @@ Please follow the guidelines specified in [Security Standards](security-standard
 
 ### Code Example
 
+
 ```kotlin
-val dateTime = instant.toLocalDateTime(TimeZone.currentSystemDefault())
 
-// ❌ WRONG 
-return "${dateTime.dayOfMonth}/${dateTime.month.number}/${dateTime.year}"
+// Before (kotlinx-datetime < 0.7.0)
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 
-// ✅ RIGHT
-return "${dateTime.day}/${dateTime.month.number}/${dateTime.year}"
+val now: Instant = Clock.System.now()
+val localDateTime = now.toLocalDateTime(TimeZone.currentSystemDefault())
+
+// After (Kotlin 2.1+ stdlib + kotlinx-datetime 0.7.0+)
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+
+@OptIn(ExperimentalTime::class)
+val now: Instant = Clock.System.now()
+val localDateTime = now.toLocalDateTime(TimeZone.currentSystemDefault())
+
 ```
